@@ -6,6 +6,81 @@
     <title>Hostel Management System</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        .notification-dropdown {
+            width: min(360px, calc(100vw - 24px));
+            max-height: 420px;
+            overflow-y: auto;
+            border: 0;
+            border-radius: 10px;
+        }
+
+        .notification-dropdown-header {
+            padding: 12px 14px;
+            border-bottom: 1px solid #e5e7eb;
+            background: #fff;
+        }
+
+        .notification-mark-read {
+            border: 0;
+            background: transparent;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .notification-dropdown-item {
+            display: flex;
+            gap: 10px;
+            padding: 12px 14px;
+            border-bottom: 1px solid #eef0f3;
+            color: #374151;
+            font-size: 13px;
+            line-height: 1.35;
+        }
+
+        .notification-dropdown-item:last-child {
+            border-bottom: 0;
+        }
+
+        .notification-dropdown-item i {
+            color: #2563eb;
+            flex: 0 0 auto;
+        }
+
+        .notification-dropdown-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 24px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .notification-dropdown-empty i {
+            color: #2563eb;
+            font-size: 22px;
+        }
+
+        @media (max-width: 576px) {
+            .navbar .container {
+                flex-wrap: wrap;
+            }
+
+            .navbar .d-flex.align-items-center {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 6px;
+            }
+
+            .navbar .d-flex.align-items-center > .text-light {
+                width: 100%;
+                margin: 0 0 4px 0 !important;
+                text-align: right;
+            }
+        }
+    </style>
 </head>
 <body class="bg-light">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
@@ -14,6 +89,54 @@
             {% if session.get('user_id') %}
                 <div class="d-flex align-items-center">
                     <span class="text-light me-3">Hello, {{ session.get('name') }} (<span class="text-uppercase text-warning">{{ session.get('role') }}</span>)</span>
+
+                    <div class="dropdown me-2">
+                        <button class="btn btn-outline-light btn-sm position-relative"
+                                type="button"
+                                id="notificationsDropdown"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                title="Notifications">
+                            <i class="bi bi-bell-fill"></i>
+                            {% if navbar_notifications %}
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    {{ navbar_notifications|length }}
+                                    <span class="visually-hidden">unread notifications</span>
+                                </span>
+                            {% endif %}
+                        </button>
+
+                        <div class="dropdown-menu dropdown-menu-end notification-dropdown p-0 shadow"
+                             aria-labelledby="notificationsDropdown">
+                            <div class="notification-dropdown-header d-flex justify-content-between align-items-center">
+                                <strong>Notifications</strong>
+                                {% if navbar_notifications %}
+                                    <form action="{{ url_for('mark_notifications_read') }}" method="POST">
+                                        <button type="submit" class="notification-mark-read">Mark all read</button>
+                                    </form>
+                                {% endif %}
+                            </div>
+
+                            {% if navbar_notifications %}
+                                {% for notification in navbar_notifications %}
+                                    <div class="notification-dropdown-item">
+                                        <i class="bi bi-bell-fill"></i>
+                                        <div>{{ notification.message }}</div>
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="notification-dropdown-empty">
+                                    <i class="bi bi-bell-slash"></i>
+                                    <span>No new notifications</span>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <a href="{{ url_for('contact_manager') }}"
+                       class="btn btn-outline-light btn-sm me-2">
+                        <i class="bi bi-envelope-at me-1"></i>Contact
+                    </a>
                     <a href="{{ url_for('profile') }}" class="btn btn-outline-light btn-sm me-2">Profile</a>
                     <a href="{{ url_for('logout') }}" class="btn btn-outline-light btn-sm">Logout</a>
                 </div>

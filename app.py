@@ -155,6 +155,19 @@ class ContactMessage(db.Model):
     user = db.relationship('User', backref='contact_messages', lazy=True)
 
 
+@app.context_processor
+def inject_notifications():
+    if 'user_id' not in session:
+        return {'navbar_notifications': []}
+
+    unread_notifications = (
+        Notification.query.filter_by(user_id=session['user_id'], is_read=False)
+        .order_by(Notification.created_at.desc())
+        .all()
+    )
+    return {'navbar_notifications': unread_notifications}
+
+
 # --- INITIALIZE DB & SEED DATA ---
 def init_db():
     with app.app_context():
@@ -289,6 +302,14 @@ def logout():
     return redirect(url_for('login'))
 
 
+@app.route('/notifications/read', methods=['POST'])
+@login_required
+def mark_notifications_read():
+    Notification.query.filter_by(user_id=session['user_id'], is_read=False).update({'is_read': True})
+    db.session.commit()
+    return redirect(request.referrer or url_for('guest_dashboard'))
+
+
 # --- GUEST DASHBOARD ---
 @app.route('/dashboard/guest')
 @login_required
@@ -411,15 +432,19 @@ def cancel_booking(booking_id):
     return redirect(url_for('guest_dashboard'))
 
 
-@app.route('/contact/manager', methods=['POST'])
+@app.route('/contact/manager', methods=['GET', 'POST'])
 @login_required
 def contact_manager():
+    if request.method == 'GET':
+        user = User.query.get_or_404(session['user_id'])
+        return render_template('contact.html', user=user)
+
     subject = request.form.get('subject', '').strip()
     message_text = request.form.get('message', '').strip()
 
     if not subject or not message_text:
         flash('Please enter both a subject and a message.', 'danger')
-        return redirect(url_for('guest_dashboard'))
+        return redirect(url_for('contact_manager'))
 
     user = User.query.get_or_404(session['user_id'])
     contact_msg = ContactMessage(
@@ -433,7 +458,7 @@ def contact_manager():
     db.session.add(contact_msg)
     db.session.commit()
     flash('Your message has been sent to the manager.', 'success')
-    return redirect(url_for('guest_dashboard'))
+    return redirect(url_for('contact_manager'))
 
 
 @app.route('/payment/<int:booking_id>', methods=['GET', 'POST'])

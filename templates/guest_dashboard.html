@@ -279,58 +279,7 @@
             </div>
 
 
-            <!-- Notifications -->
-            <div class="section-heading notifications-heading">
-                <h2>
-                    <i class="bi bi-bell"></i>
-                    Notifications
-                </h2>
-                <p>Stay updated on your booking activities and checkout alerts.</p>
-            </div>
-
-            <div class="sidebar-card notifications-card">
-
-                {% if notifications %}
-
-                    {% for n in notifications %}
-
-                    <div class="notification-item">
-
-                        <div class="notification-icon">
-                            <i class="bi bi-bell-fill"></i>
-                        </div>
-
-                        <div class="notification-content">
-                            <strong>Update</strong>
-                            <p>{{ n.message }}</p>
-                        </div>
-
-                        <button type="button"
-                                class="notification-close"
-                                onclick="this.closest('.notification-item').remove()"
-                                aria-label="Close notification">
-                            <i class="bi bi-x-lg"></i>
-                        </button>
-
-                    </div>
-
-                    {% endfor %}
-
-                {% else %}
-
-                    <div class="empty-state">
-                        <div class="empty-icon">
-                            <i class="bi bi-bell-slash"></i>
-                        </div>
-                        <p>No new notifications.</p>
-                    </div>
-
-                {% endif %}
-
-            </div>
-
-
-            <!-- Receipt (Placed Below Notifications) -->
+            <!-- Receipts -->
             <div class="section-heading receipt-heading">
                 <h2>
                     <i class="bi bi-receipt"></i>
@@ -386,28 +335,6 @@
 
             </div>
 
-
-            <!-- Contact Manager -->
-            <div class="section-heading">
-                <h2><i class="bi bi-envelope-at"></i> Contact</h2>
-                <p>Send a question or inquiry about your booking.</p>
-            </div>
-
-            <div class="sidebar-card contact-card">
-                <form action="{{ url_for('contact_manager') }}" method="POST">
-                    <div class="form-group">
-                        <label>Subject</label>
-                        <input type="text" name="subject" required placeholder="What can we help you with?">
-                    </div>
-                    <div class="form-group">
-                        <label>Message</label>
-                        <textarea name="message" rows="2" required placeholder="Type your message to the hostel manager..."></textarea>
-                    </div>
-                    <button type="submit" class="action-btn-contact">
-                        <i class="bi bi-send"></i> Send Message
-                    </button>
-                </form>
-            </div>
 
         </div>
 

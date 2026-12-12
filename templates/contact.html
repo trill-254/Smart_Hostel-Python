@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+.contact-page {
+    min-height: 70vh;
+    display: grid;
+    place-items: center;
+    padding: 30px 12px;
+}
+
+.contact-shell {
+    width: 100%;
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(37, 99, 235, 0.12);
+    border: 1px solid #e7edf7;
+}
+
+.contact-aside {
+    padding: 38px 28px;
+    background: linear-gradient(145deg, #2563eb, #1d4ed8);
+    color: #fff;
+}
+
+.contact-aside-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.16);
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.contact-aside h2 {
+    font-size: 24px;
+    margin: 0 0 10px;
+}
+
+.contact-aside p {
+    color: rgba(255,255,255,.78);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.contact-info {
+    margin-top: 28px;
+    display: grid;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.contact-info div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-form-wrap {
+    padding: 38px;
+}
+
+.contact-form-wrap h1 {
+    font-size: 22px;
+    margin: 0 0 6px;
+    color: #1f2937;
+}
+
+.contact-form-wrap .subtitle {
+    color: #7a8290;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.contact-field {
+    margin-bottom: 17px;
+}
+
+.contact-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.contact-field input,
+.contact-field textarea {
+    width: 100%;
+    border: 1px solid #dce3ee;
+    border-radius: 9px;
+    padding: 12px 13px;
+    font-size: 14px;
+    color: #1f2937;
+    background: #fbfdff;
+    outline: none;
+    transition: .2s;
+}
+
+.contact-field textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+    border-color: #2563eb;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(37,99,235,.09);
+}
+
+.contact-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.contact-submit {
+    border: 0;
+    border-radius: 9px;
+    background: #2563eb;
+    color: #fff;
+    padding: 12px 18px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.contact-submit:hover {
+    background: #1d4ed8;
+}
+
+.contact-back {
+    color: #64748b;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.contact-back:hover {
+    color: #2563eb;
+}
+
+@media (max-width: 700px) {
+    .contact-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-aside {
+        padding: 26px;
+    }
+
+    .contact-info {
+        margin-top: 18px;
+    }
+
+    .contact-form-wrap {
+        padding: 26px;
+    }
+}
+</style>
+
+<div class="contact-page">
+    <div class="contact-shell">
+        <aside class="contact-aside">
+            <div class="contact-aside-icon">
+                <i class="bi bi-headset"></i>
+            </div>
+            <h2>Need help?</h2>
+            <p>Send a message directly to the hostel manager. We will review it and respond through your account.</p>
+
+            <div class="contact-info">
+                <div><i class="bi bi-person-circle"></i><span>{{ user.name }}</span></div>
+                <div><i class="bi bi-envelope"></i><span>{{ user.email }}</span></div>
+            </div>
+        </aside>
+
+        <div class="contact-form-wrap">
+            <h1>Contact the Manager</h1>
+            <p class="subtitle">Tell us how we can help you.</p>
+
+            <form action="{{ url_for('contact_manager') }}" method="POST">
+                <div class="contact-field">
+                    <label for="contactSubject">Subject</label>
+                    <input id="contactSubject" type="text" name="subject" maxlength="150" required placeholder="What can we help you with?">
+                </div>
+
+                <div class="contact-field">
+                    <label for="contactMessage">Message</label>
+                    <textarea id="contactMessage" name="message" maxlength="1000" required placeholder="Write your message here..."></textarea>
+                </div>
+
+                <div class="contact-actions">
+                    <a class="contact-back" href="{{ url_for('guest_dashboard') }}">
+                        <i class="bi bi-arrow-left"></i> Back to dashboard
+                    </a>
+                    <button type="submit" class="contact-submit">
+                        <i class="bi bi-send me-1"></i> Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
